@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"name": "best",
+			"path": "../best.pt/best"
+		},
+		{
+			"name": "Malaria_Project",
+			"path": "."
+		}
+	],
+	"settings": {}
+}

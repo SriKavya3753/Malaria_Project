@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Malaria Detection</title>
+  <meta name="description" content="AI-powered malaria parasite detection in blood cell microscopy images using YOLOv8." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <!-- ── App Shell ─────────────────────────────────────────── -->
+  <div id="app">
+
+    <!-- ── Home Page ─────────────────────────────────────────── -->
+    <div class="page active" id="page-home">
+      <div class="hero-card">
+        <div class="hero-label">Home</div>
+        <h1 class="hero-title">Welcome to Malaria Detection</h1>
+        <p class="hero-sub">A powerful tool for detecting malaria parasites in blood cell images</p>
+      </div>
+
+      <div class="card metrics-grid-card">
+        <h2 class="section-title">Model Performance</h2>
+        <div class="metrics-grid" id="home-metrics">
+          <div class="metric-tile loading"><span class="metric-label">Precision</span><span class="metric-value">–</span></div>
+          <div class="metric-tile loading"><span class="metric-label">Recall</span><span class="metric-value">–</span></div>
+          <div class="metric-tile loading"><span class="metric-label">mAP@50</span><span class="metric-value">–</span></div>
+          <div class="metric-tile loading"><span class="metric-label">mAP@50-95</span><span class="metric-value">–</span></div>
+          <div class="metric-tile loading"><span class="metric-label">Box Loss</span><span class="metric-value">–</span></div>
+          <div class="metric-tile loading"><span class="metric-label">Class Loss</span><span class="metric-value">–</span></div>
+          <div class="metric-tile loading full-width"><span class="metric-label">DFL Loss</span><span class="metric-value">–</span></div>
+        </div>
+      </div>
+
+      <div class="card info-card">
+        <div class="info-icon">🔬</div>
+        <h3>How It Works</h3>
+        <p>Upload a microscopy blood smear image. Our YOLOv8 model detects and classifies each cell — identifying trophozoites, schizonts, and healthy red blood cells in real time.</p>
+      </div>
+    </div>
+
+    <!-- ── Predict Page ───────────────────────────────────────── -->
+    <div class="page" id="page-predict">
+      <div class="page-header">
+        <h1>Predict</h1>
+        <p>Upload a blood smear image for analysis</p>
+      </div>
+
+      <!-- Upload Zone -->
+      <div class="card upload-card" id="upload-zone">
+        <div class="upload-icon">📤</div>
+        <p class="upload-text">Drag & drop or click to upload</p>
+        <p class="upload-hint">Supports JPG, PNG, BMP</p>
+        <input type="file" id="file-input" accept="image/*" hidden />
+        <button class="btn btn-primary" id="upload-btn">Choose Image</button>
+      </div>
+
+      <!-- Preview -->
+      <div class="card preview-card hidden" id="preview-card">
+        <img id="preview-img" src="" alt="Preview" />
+        <button class="btn btn-primary full-btn" id="analyze-btn">
+          <span id="analyze-text">Analyze Image</span>
+          <span id="analyze-spinner" class="spinner hidden"></span>
+        </button>
+      </div>
+
+      <!-- Results -->
+      <div id="results-section" class="hidden">
+        <!-- Status Badge -->
+        <div class="result-badge-wrap">
+          <div class="result-badge" id="result-badge">–</div>
+        </div>
+
+        <!-- Annotated Image -->
+        <div class="card result-image-card">
+          <img id="annotated-img" src="" alt="Detection Result" />
+        </div>
+
+        <!-- Statistics -->
+        <div class="card stats-card">
+          <h3 class="section-title">Statistics</h3>
+          <div class="stat-row"><span>Total Cells</span><span id="stat-total" class="stat-val">–</span></div>
+          <div class="stat-row"><span>Infected</span><span id="stat-infected" class="stat-val infected">–</span></div>
+          <div class="stat-row"><span>Healthy</span><span id="stat-healthy" class="stat-val healthy">–</span></div>
+
+          <h3 class="section-title mt">Class Distribution</h3>
+          <div id="class-dist"></div>
+        </div>
+
+        <!-- Detections Table -->
+        <div class="card detections-card">
+          <h3 class="section-title">Detections</h3>
+          <div id="detections-list"></div>
+        </div>
+
+        <!-- Analyze Again -->
+        <button class="btn btn-outline full-btn" id="reset-btn">Analyze Another Image</button>
+      </div>
+    </div>
+
+    <!-- ── Metrics Page ───────────────────────────────────────── -->
+    <div class="page" id="page-metrics">
+      <div class="page-header">
+        <h1>Metrics</h1>
+        <p>Model performance at a glance</p>
+      </div>
+
+      <div class="card chart-card">
+        <h3 class="section-title">Performance Metrics</h3>
+        <canvas id="metrics-chart" height="260"></canvas>
+      </div>
+
+      <div class="card chart-card">
+        <h3 class="section-title">Loss Values</h3>
+        <canvas id="loss-chart" height="200"></canvas>
+      </div>
+
+      <div class="metrics-grid" id="metrics-tiles" style="padding:0 16px 16px">
+        <!-- filled by JS -->
+      </div>
+    </div>
+
+    <!-- ── History Page ────────────────────────────────────────── -->
+    <div class="page" id="page-history">
+      <div class="page-header">
+        <h1>History</h1>
+        <p>Your past analyses</p>
+      </div>
+      <div id="history-list" class="history-list"></div>
+    </div>
+
+  </div><!-- /app -->
+
+  <!-- ── Bottom Navigation ──────────────────────────────────── -->
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="home" id="nav-home">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+      <span>Home</span>
+    </button>
+    <button class="nav-btn" data-page="predict" id="nav-predict">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+      <span>Predict</span>
+    </button>
+    <button class="nav-btn" data-page="metrics" id="nav-metrics">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
+      <span>Metrics</span>
+    </button>
+    <button class="nav-btn" data-page="history" id="nav-history">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
+      <span>History</span>
+    </button>
+  </nav>
+
+  <script src="/static/js/main.js"></script>
+</body>
+</html>
