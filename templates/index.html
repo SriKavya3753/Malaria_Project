@@ -3,157 +3,226 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Malaria Detection</title>
-  <meta name="description" content="AI-powered malaria parasite detection in blood cell microscopy images using YOLOv8." />
+  <title>MalariaAI — Detection Dashboard</title>
+  <meta name="description" content="AI-powered malaria parasite detection using YOLOv8." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="/static/css/style.css" />
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
 </head>
 <body>
-  <!-- ── App Shell ─────────────────────────────────────────── -->
-  <div id="app">
-
-    <!-- ── Home Page ─────────────────────────────────────────── -->
-    <div class="page active" id="page-home">
-      <div class="hero-card">
-        <div class="hero-label">Home</div>
-        <h1 class="hero-title">Welcome to Malaria Detection</h1>
-        <p class="hero-sub">A powerful tool for detecting malaria parasites in blood cell images</p>
+<div id="shell">
+  <!-- ══ Sidebar ══════════════════════════════════════════════════ -->
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.92 4.92l2.12 2.12M16.97 16.97l2.12 2.12M4.92 19.08l2.12-2.12M16.97 7.03l2.12-2.12"/></svg>
       </div>
-
-      <div class="card metrics-grid-card">
-        <h2 class="section-title">Model Performance</h2>
-        <div class="metrics-grid" id="home-metrics">
-          <div class="metric-tile loading"><span class="metric-label">Precision</span><span class="metric-value">–</span></div>
-          <div class="metric-tile loading"><span class="metric-label">Recall</span><span class="metric-value">–</span></div>
-          <div class="metric-tile loading"><span class="metric-label">mAP@50</span><span class="metric-value">–</span></div>
-          <div class="metric-tile loading"><span class="metric-label">mAP@50-95</span><span class="metric-value">–</span></div>
-          <div class="metric-tile loading"><span class="metric-label">Box Loss</span><span class="metric-value">–</span></div>
-          <div class="metric-tile loading"><span class="metric-label">Class Loss</span><span class="metric-value">–</span></div>
-          <div class="metric-tile loading full-width"><span class="metric-label">DFL Loss</span><span class="metric-value">–</span></div>
-        </div>
-      </div>
-
-      <div class="card info-card">
-        <div class="info-icon">🔬</div>
-        <h3>How It Works</h3>
-        <p>Upload a microscopy blood smear image. Our YOLOv8 model detects and classifies each cell — identifying trophozoites, schizonts, and healthy red blood cells in real time.</p>
+      <div class="brand-text">
+        <span class="brand-name">MalariaAI</span>
+        <span class="brand-sub">Detection System</span>
       </div>
     </div>
 
-    <!-- ── Predict Page ───────────────────────────────────────── -->
+    <nav class="sidebar-nav">
+      <a class="nav-link active" data-page="home" href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
+        <span>Dashboard</span>
+      </a>
+      <a class="nav-link" data-page="predict" href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg>
+        <span>Analyze</span>
+      </a>
+      <a class="nav-link" data-page="metrics" href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+        <span>Metrics</span>
+      </a>
+      <a class="nav-link" data-page="history" href="#">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 00-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7a6.97 6.97 0 01-4.94-2.06l-1.42 1.42A8.95 8.95 0 0013 21a9 9 0 000-18zm-1 5v5l4.28 2.54.72-1.21L13.5 14V8H12z"/></svg>
+        <span>History</span>
+      </a>
+    </nav>
+
+    <div class="sidebar-footer">
+      <div class="model-badge"><span class="model-dot"></span><span>YOLOv8 · Ready</span></div>
+    </div>
+  </aside>
+
+  <!-- ══ Main Content ════════════════════════════════════════════ -->
+  <main class="content">
+    <div id="toast-container"></div>
+
+    <!-- ── HOME ─────────────────────────────────────────────────── -->
+    <div class="page active" id="page-home">
+      <div class="hero-banner">
+        <div class="hero-bg-orb orb-1"></div>
+        <div class="hero-bg-orb orb-2"></div>
+        <div class="hero-content">
+          <div class="hero-chip">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="12" height="12"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+            Powered by YOLOv8
+          </div>
+          <h1 class="hero-title">Malaria Detection<br/><span class="hero-accent">AI Dashboard</span></h1>
+          <p class="hero-desc">Upload blood smear microscopy images to detect and classify malaria parasites with state-of-the-art accuracy.</p>
+          <button class="btn btn-primary btn-lg" id="hero-cta">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+            Start Analysis
+          </button>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-ring ring-outer"></div>
+          <div class="hero-ring ring-mid"></div>
+          <div class="hero-ring ring-inner">
+            <svg viewBox="0 0 60 60" fill="none">
+              <circle cx="30" cy="30" r="28" stroke="rgba(99,102,241,0.4)" stroke-width="2"/>
+              <circle cx="30" cy="30" r="14" fill="rgba(99,102,241,0.12)" stroke="rgba(99,102,241,0.6)" stroke-width="1.5"/>
+              <circle cx="30" cy="30" r="5" fill="#6366f1"/>
+              <circle cx="18" cy="18" r="3" fill="rgba(139,92,246,0.7)"/>
+              <circle cx="42" cy="20" r="2.5" fill="rgba(239,68,68,0.7)"/>
+              <circle cx="40" cy="42" r="3.5" fill="rgba(239,68,68,0.5)"/>
+              <circle cx="16" cy="40" r="2" fill="rgba(34,197,94,0.7)"/>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="kpi-row" id="home-metrics">
+        <div class="kpi-card loading"><div class="kpi-icon kpi-blue"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4zm0 10.99h7c-.53 4.12-3.28 7.79-7 8.94V12H5V6.3l7-3.11v8.8z"/></svg></div><div class="kpi-body"><span class="kpi-label">Precision</span><span class="kpi-value" id="kpi-precision">—</span></div><div class="kpi-trend">Model accuracy</div></div>
+        <div class="kpi-card loading"><div class="kpi-icon kpi-violet"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 4.5C7 4.5 2.73 7.61 1 12c1.73 4.39 6 7.5 11 7.5s9.27-3.11 11-7.5c-1.73-4.39-6-7.5-11-7.5zM12 17c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5zm0-8c-1.66 0-3 1.34-3 3s1.34 3 3 3 3-1.34 3-3-1.34-3-3-3z"/></svg></div><div class="kpi-body"><span class="kpi-label">Recall</span><span class="kpi-value" id="kpi-recall">—</span></div><div class="kpi-trend">Detection sensitivity</div></div>
+        <div class="kpi-card loading"><div class="kpi-icon kpi-cyan"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg></div><div class="kpi-body"><span class="kpi-label">mAP@50</span><span class="kpi-value" id="kpi-map50">—</span></div><div class="kpi-trend">Mean avg precision</div></div>
+        <div class="kpi-card loading"><div class="kpi-icon kpi-green"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z"/></svg></div><div class="kpi-body"><span class="kpi-label">mAP@50-95</span><span class="kpi-value" id="kpi-map5095">—</span></div><div class="kpi-trend">Strict IoU range</div></div>
+      </div>
+
+      <div class="section-header"><h2 class="section-title">How It Works</h2><span class="section-line"></span></div>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">01</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg></div><h3>Upload Image</h3><p>Drag & drop or browse to select a blood smear microscopy image (JPG, PNG, BMP).</p></div>
+        <div class="step-card"><div class="step-num">02</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg></div><h3>AI Inference</h3><p>YOLOv8 scans the image, detecting and classifying every visible cell in milliseconds.</p></div>
+        <div class="step-card"><div class="step-num">03</div><div class="step-icon"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M20 2H4c-1.1 0-2 .9-2 2v18l4-4h14c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm-7 9h-2V5h2v6zm0 4h-2v-2h2v2z"/></svg></div><h3>Review Results</h3><p>See annotated detection image, cell statistics, confidence scores, and class breakdown.</p></div>
+      </div>
+
+      <div class="section-header"><h2 class="section-title">Detectable Classes</h2><span class="section-line"></span></div>
+      <div class="classes-grid">
+        <div class="class-card infected-cls"><span class="class-tag infected">Infected</span><h4>Trophozoite</h4><p>Early-stage ring-form parasite found in P. falciparum infections.</p></div>
+        <div class="class-card infected-cls"><span class="class-tag infected">Infected</span><h4>Schizont</h4><p>Mature form that ruptures to release merozoites, spreading infection.</p></div>
+        <div class="class-card infected-cls"><span class="class-tag infected">Infected</span><h4>Ring</h4><p>Very early stage infection with thin ring appearance inside the red blood cell.</p></div>
+        <div class="class-card infected-cls"><span class="class-tag infected">Infected</span><h4>Gametocyte</h4><p>Sexual-stage parasite transmissible to mosquitoes; crescent-shaped.</p></div>
+        <div class="class-card healthy-cls"><span class="class-tag healthy">Healthy</span><h4>Red Blood Cell</h4><p>Normal, uninfected erythrocyte with biconcave disc morphology.</p></div>
+      </div>
+    </div>
+
+    <!-- ── PREDICT ────────────────────────────────────────────────── -->
     <div class="page" id="page-predict">
       <div class="page-header">
-        <h1>Predict</h1>
-        <p>Upload a blood smear image for analysis</p>
+        <h1>Image Analysis</h1>
+        <p>Upload a blood smear for AI-powered malaria parasite detection</p>
       </div>
-
-      <!-- Upload Zone -->
-      <div class="card upload-card" id="upload-zone">
-        <div class="upload-icon">📤</div>
-        <p class="upload-text">Drag & drop or click to upload</p>
-        <p class="upload-hint">Supports JPG, PNG, BMP</p>
-        <input type="file" id="file-input" accept="image/*" hidden />
-        <button class="btn btn-primary" id="upload-btn">Choose Image</button>
+      <div class="predict-layout">
+        <!-- Left -->
+        <div class="predict-left">
+          <div class="upload-zone" id="upload-zone">
+            <input type="file" id="file-input" accept="image/*" hidden />
+            <div class="upload-pulse"></div>
+            <div class="upload-icon">
+              <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19.35 10.04A7.49 7.49 0 0012 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 000 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96zM14 13v4h-4v-4H7l5-5 5 5h-3z"/></svg>
+            </div>
+            <p class="upload-title">Drop image here</p>
+            <p class="upload-sub">JPG, PNG, BMP supported</p>
+            <button class="btn btn-primary" id="upload-btn">Browse Files</button>
+          </div>
+          <div class="preview-card hidden" id="preview-card">
+            <div class="preview-header">
+              <span class="preview-label">Selected Image</span>
+              <button class="icon-btn" id="change-img-btn" title="Change">
+                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+              </button>
+            </div>
+            <div class="preview-img-wrap"><img id="preview-img" src="" alt="Preview" /></div>
+            <div class="preview-meta" id="preview-meta"></div>
+            <button class="btn btn-primary full-btn" id="analyze-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18"><path d="M15 9H9v6h6V9zm-2 4h-2v-2h2v2zm8-2V9h-2V7c0-1.1-.9-2-2-2h-2V3h-2v2h-2V3H9v2H7c-1.1 0-2 .9-2 2v2H3v2h2v2H3v2h2v2c0 1.1.9 2 2 2h2v2h2v-2h2v2h2v-2h2c1.1 0 2-.9 2-2v-2h2v-2h-2v-2h2zm-4 6H7V7h10v10z"/></svg>
+              <span id="analyze-text">Run Detection</span>
+              <span id="analyze-spinner" class="spinner hidden"></span>
+            </button>
+          </div>
+        </div>
+        <!-- Right -->
+        <div class="predict-right" id="results-section">
+          <div class="results-placeholder" id="results-placeholder">
+            <svg viewBox="0 0 80 80" fill="none"><circle cx="40" cy="40" r="38" stroke="rgba(99,102,241,0.2)" stroke-width="2" stroke-dasharray="6 4"/><circle cx="40" cy="40" r="20" fill="rgba(99,102,241,0.06)" stroke="rgba(99,102,241,0.3)" stroke-width="1.5"/><circle cx="40" cy="40" r="6" fill="rgba(99,102,241,0.3)"/></svg>
+            <p>Results will appear here after analysis</p>
+          </div>
+          <div id="results-content" class="hidden">
+            <div class="result-header-row">
+              <div class="result-badge-wrap"><div class="result-badge" id="result-badge">—</div></div>
+              <div class="result-stats-mini">
+                <div class="mini-stat"><span class="mini-stat-val" id="stat-total">—</span><span class="mini-stat-label">Total</span></div>
+                <div class="mini-stat"><span class="mini-stat-val danger" id="stat-infected">—</span><span class="mini-stat-label">Infected</span></div>
+                <div class="mini-stat"><span class="mini-stat-val success" id="stat-healthy">—</span><span class="mini-stat-label">Healthy</span></div>
+              </div>
+            </div>
+            <div class="result-grid">
+              <div class="panel result-img-panel">
+                <div class="panel-header">
+                  <h3>Detection Output</h3>
+                  <a id="download-link" href="#" download="result.jpg" class="icon-btn" title="Download">
+                    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z"/></svg>
+                  </a>
+                </div>
+                <div class="annotated-wrap"><img id="annotated-img" src="" alt="Detection Result" /></div>
+              </div>
+              <div class="panel dist-panel">
+                <div class="panel-header"><h3>Class Distribution</h3></div>
+                <div class="donut-wrap">
+                  <canvas id="donut-chart" width="160" height="160"></canvas>
+                  <div class="donut-center" id="donut-center"></div>
+                </div>
+                <div id="class-dist-list"></div>
+              </div>
+            </div>
+            <div class="panel detections-panel">
+              <div class="panel-header"><h3>Detections</h3><span class="det-count-badge" id="det-count-badge">0</span></div>
+              <div id="detections-list"></div>
+            </div>
+            <button class="btn btn-outline full-btn" id="reset-btn">
+              <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+              Analyze Another Image
+            </button>
+          </div>
+        </div>
       </div>
+    </div>
 
-      <!-- Preview -->
-      <div class="card preview-card hidden" id="preview-card">
-        <img id="preview-img" src="" alt="Preview" />
-        <button class="btn btn-primary full-btn" id="analyze-btn">
-          <span id="analyze-text">Analyze Image</span>
-          <span id="analyze-spinner" class="spinner hidden"></span>
+    <!-- ── METRICS ────────────────────────────────────────────────── -->
+    <div class="page" id="page-metrics">
+      <div class="page-header"><h1>Model Metrics</h1><p>YOLOv8 training performance and evaluation statistics</p></div>
+      <div class="metrics-kpi-row" id="metrics-tiles"></div>
+      <div class="charts-grid">
+        <div class="panel"><div class="panel-header"><h3>Performance Scores</h3></div><canvas id="radar-chart" height="280"></canvas></div>
+        <div class="panel"><div class="panel-header"><h3>Loss Values</h3></div><canvas id="loss-chart" height="280"></canvas></div>
+      </div>
+      <div class="panel mt-panel">
+        <div class="panel-header"><h3>Detailed Breakdown</h3></div>
+        <table class="metrics-table" id="metrics-table">
+          <thead><tr><th>Metric</th><th>Value</th><th>Category</th><th>Indicator</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- ── HISTORY ────────────────────────────────────────────────── -->
+    <div class="page" id="page-history">
+      <div class="page-header history-page-header">
+        <div><h1>Analysis History</h1><p>All past image detections — most recent first</p></div>
+        <button class="btn btn-danger-outline" id="clear-history-btn">
+          <svg viewBox="0 0 24 24" fill="currentColor" width="16" height="16"><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM19 4h-3.5l-1-1h-5l-1 1H5v2h14V4z"/></svg>
+          Clear History
         </button>
       </div>
-
-      <!-- Results -->
-      <div id="results-section" class="hidden">
-        <!-- Status Badge -->
-        <div class="result-badge-wrap">
-          <div class="result-badge" id="result-badge">–</div>
-        </div>
-
-        <!-- Annotated Image -->
-        <div class="card result-image-card">
-          <img id="annotated-img" src="" alt="Detection Result" />
-        </div>
-
-        <!-- Statistics -->
-        <div class="card stats-card">
-          <h3 class="section-title">Statistics</h3>
-          <div class="stat-row"><span>Total Cells</span><span id="stat-total" class="stat-val">–</span></div>
-          <div class="stat-row"><span>Infected</span><span id="stat-infected" class="stat-val infected">–</span></div>
-          <div class="stat-row"><span>Healthy</span><span id="stat-healthy" class="stat-val healthy">–</span></div>
-
-          <h3 class="section-title mt">Class Distribution</h3>
-          <div id="class-dist"></div>
-        </div>
-
-        <!-- Detections Table -->
-        <div class="card detections-card">
-          <h3 class="section-title">Detections</h3>
-          <div id="detections-list"></div>
-        </div>
-
-        <!-- Analyze Again -->
-        <button class="btn btn-outline full-btn" id="reset-btn">Analyze Another Image</button>
-      </div>
+      <div class="panel"><div id="history-container"><p class="loading-text">Loading…</p></div></div>
     </div>
 
-    <!-- ── Metrics Page ───────────────────────────────────────── -->
-    <div class="page" id="page-metrics">
-      <div class="page-header">
-        <h1>Metrics</h1>
-        <p>Model performance at a glance</p>
-      </div>
-
-      <div class="card chart-card">
-        <h3 class="section-title">Performance Metrics</h3>
-        <canvas id="metrics-chart" height="260"></canvas>
-      </div>
-
-      <div class="card chart-card">
-        <h3 class="section-title">Loss Values</h3>
-        <canvas id="loss-chart" height="200"></canvas>
-      </div>
-
-      <div class="metrics-grid" id="metrics-tiles" style="padding:0 16px 16px">
-        <!-- filled by JS -->
-      </div>
-    </div>
-
-    <!-- ── History Page ────────────────────────────────────────── -->
-    <div class="page" id="page-history">
-      <div class="page-header">
-        <h1>History</h1>
-        <p>Your past analyses</p>
-      </div>
-      <div id="history-list" class="history-list"></div>
-    </div>
-
-  </div><!-- /app -->
-
-  <!-- ── Bottom Navigation ──────────────────────────────────── -->
-  <nav class="bottom-nav">
-    <button class="nav-btn active" data-page="home" id="nav-home">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/></svg>
-      <span>Home</span>
-    </button>
-    <button class="nav-btn" data-page="predict" id="nav-predict">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
-      <span>Predict</span>
-    </button>
-    <button class="nav-btn" data-page="metrics" id="nav-metrics">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M5 9.2h3V19H5zM10.6 5h2.8v14h-2.8zm5.6 8H19v6h-2.8z"/></svg>
-      <span>Metrics</span>
-    </button>
-    <button class="nav-btn" data-page="history" id="nav-history">
-      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M13 3a9 9 0 0 0-9 9H1l3.89 3.89.07.14L9 12H6c0-3.87 3.13-7 7-7s7 3.13 7 7-3.13 7-7 7c-1.93 0-3.68-.79-4.94-2.06l-1.42 1.42A8.954 8.954 0 0 0 13 21a9 9 0 0 0 0-18zm-1 5v5l4.28 2.54.72-1.21-3.5-2.08V8H12z"/></svg>
-      <span>History</span>
-    </button>
-  </nav>
-
-  <script src="/static/js/main.js"></script>
+  </main>
+</div>
+<script src="/static/js/main.js"></script>
 </body>
 </html>

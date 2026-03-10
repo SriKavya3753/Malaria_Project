@@ -163,6 +163,12 @@ def history():
     return jsonify(load_history())
 
 
+@app.route("/history/clear", methods=["POST"])
+def clear_history():
+    save_history([])
+    return jsonify({"ok": True})
+
+
 @app.route("/classes")
 def classes():
     return jsonify({"classes": CLASS_NAMES, "infected_classes": list(INFECTED_CLASSES)})
